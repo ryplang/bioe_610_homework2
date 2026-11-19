@@ -1,0 +1,29 @@
+Starting task1_1_setup.sh: Thu Nov 19 01:47:27 PM PST 2026
+Creating directories
+Downloading Stickle_RNAseq.tsv
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0100 156.9k 100 156.9k   0      0 605.7k      0                              0100 156.9k 100 156.9k   0      0 604.7k      0                              0100 156.9k 100 156.9k   0      0 603.8k      0                              0
+Verifying download
+total 160K
+-rw-rw-r-- 1 ryan ryan 157K Nov 19 13:47 Stickle_RNAseq.tsv
+
+=== First 5 lines (first 8 columns) ===
+Individual	Genotype	Microbiota	Geno&Micro	Gene1	Gene2	Gene3	Gene4
+AC1	A	conventional	convA	16	15	71	153
+AC2	A	conventional	convA	7	6	72	123
+AC3	A	conventional	convA	9	8	22	178
+AC4	A	conventional	convA	8	18	15	128
+
+=== Line count (should be 81: 80 fish + 1 header) ===
+81 data/Stickle_RNAseq.tsv
+
+=== Column count (should be 604: 4 sample info + 600 genes) ===
+604
+
+=== Fish per genotype/microbiota group (column 4, header skipped) ===
+     20 convA
+     20 convB
+     20 monoA
+     20 monoB
+Done
