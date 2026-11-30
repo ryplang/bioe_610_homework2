@@ -7,3 +7,9 @@ Homework 2 Submission Folder
 Run:
 > ./task1_1_setup.sh
 
+# Part 2
+Created html Report in Quarto
+
+# Part 3
+Started earlier with commits.
+Link to repository <https://github.com/ryplang/bioe_610_homework2>

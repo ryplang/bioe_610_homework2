@@ -1,0 +1,15 @@
+# Environment for the HW2 stickleback analysis and Quarto report.
+# Rebuild:  conda env create -f environment.yml
+# Use:      conda activate hw2-stickleback
+#           python3 scripts/analyze_stickleback.py
+#           quarto render report.qmd
+name: hw2-stickleback
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pandas
+  - matplotlib
+  - seaborn
+  - jupyter          # Quarto's python engine (nbclient, ipykernel, nbformat)
+  - quarto>=1.4      # 1.4+ needed for inline `{python} ...` code in report.qmd
