@@ -1,0 +1,85 @@
+---
+title: "Gene Expression in Stickleback"
+author: "Ryan"
+date: today
+format:
+  html:
+    embed-resources: true
+    toc: false
+execute:
+  echo: false
+  warning: false
+jupyter: python3
+---
+
+```{python}
+#| label: setup
+#| include: false
+
+import pandas as pd
+from IPython.display import Image
+
+df = pd.read_csv("data/Stickle_RNAseq.tsv", sep="\t")
+meta_cols = ["Individual", "Genotype", "Microbiota", "Geno&Micro"]
+gene_cols = [c for c in df.columns if c not in meta_cols]
+
+n_fish = df.shape[0]
+n_genes = len(gene_cols)
+n_genotypes = df["Genotype"].nunique()
+n_microbiota = df["Microbiota"].nunique()
+
+# Same selection rule as the script: four most variable genes, excluding Gene1-Gene4
+gene_stats = pd.DataFrame({"mean": df[gene_cols].mean(), "var": df[gene_cols].var()})
+candidates = gene_stats.drop(index=["Gene1", "Gene2", "Gene3", "Gene4"])
+top4 = candidates.sort_values("var", ascending=False).index[:4].tolist()
+top4_text = ", ".join(top4[:3]) + ", and " + top4[3]
+
+# How many genes are overdispersed (variance > mean)?
+n_overdispersed = int((gene_stats["var"] > gene_stats["mean"]).sum())
+pct_overdispersed = f"{100 * n_overdispersed / n_genes:.0f}"
+```
+
+## Introduction
+
+This report summarizes RNA-seq counts from `{python} n_fish` threespine stickleback,
+crossed over `{python} n_genotypes` host genotypes and `{python} n_microbiota`
+microbiota treatments (conventional and mono-associated), measured across
+`{python} n_genes` genes. I focus on the four genes with the highest variance
+across all fish (excluding Gene1–Gene4): `{python} top4_text`.
+
+## Results
+
+@fig-violin shows how these four genes are distributed in each
+genotype × microbiota group.
+
+
+```{python}
+#| label: fig-violin
+#| fig-cap: "Counts for the four most variable genes, split by genotype × microbiota group. Violins show the distribution; points are individual fish."
+Image("results/four_genes_violin.png", width=650)
+```
+
+If counts were Poisson-distributed, each gene's variance would equal its mean:
+
+$$
+P(X = k) = \frac{\lambda^{k} e^{-\lambda}}{k!}, \qquad \operatorname{E}[X] = \operatorname{Var}(X) = \lambda
+$$
+
+@fig-meanvar compares the two for every gene. `{python} n_overdispersed` of
+`{python} n_genes` genes (`{python} pct_overdispersed`%) have a variance larger
+than their mean, so the counts are overdispersed compared with a Poisson model.
+
+
+```{python}
+#| label: fig-meanvar
+#| fig-cap: "Mean versus variance for all genes, on log scales. The dashed red line marks variance = mean (the Poisson expectation)."
+Image("results/mean_variance.png", width=450)
+```
+
+## Methods
+
+The analysis is in `scripts/analyze_stickleback.py` (Python, using pandas,
+matplotlib and seaborn). It reshapes the count table to long format, computes the
+per-group summary statistics and per-gene mean and variance, and writes all
+tables and figures to `results/`. The analysis was run on my laptop and this report was rendered
+with Quarto. All code is available at <https://github.com/ryplang/bioe_610_homework2>.
